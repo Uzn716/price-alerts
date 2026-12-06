@@ -118,9 +118,9 @@ def test_daily_checkin_shows_closest_call(tmp_path, root, monkeypatch):
 
     posts = [{"id": "seed", "title": "nothing", "body": ""}]
     check(early, posts)  # first run only learns
-    posts.append({"id": "a", "title": "PNY RTX 5070 Ti 16GB Graphics Card $1,049 at Newegg", "body": ""})  # 15% under $1,229
-    assert check(early + timedelta(minutes=5), posts) == []  # not 20% -> no alert
+    posts.append({"id": "a", "title": "PNY RTX 5070 Ti 16GB Graphics Card $1,049 at Newegg", "body": ""})  # 14.6% under $1,229
+    assert check(early + timedelta(minutes=5), posts) == []  # not 15% -> no alert
     summary = check(early + timedelta(minutes=95), posts)     # 9:35am -> daily check-in
     assert len(summary) == 1
     assert "**Closest call:**" in summary[0]["description"]
-    assert "15% below normal (needs 20%)" in summary[0]["description"]
+    assert "14.6% below normal (needs 15%)" in summary[0]["description"]

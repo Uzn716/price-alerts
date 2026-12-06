@@ -241,7 +241,7 @@ def _update_daily_summary(state: State, config, now: datetime, run_stats: dict, 
     c = s.get("closest")
     if c:
         lines.append(f"\n**Closest call:** [{c['title']}]({c['url']}) at **${c['price']:,.2f}** ({c['store']}), "
-                     f"{c['drop']:.0f}% below normal (needs {c['needs']:g}%)")
+                     f"{c['drop']:.1f}% below normal (needs {c['needs']:g}%)")
     if s["alerts"] == 0:
         lines.append(f"\nNo deals hit the alert bar today. That's expected: deals that deep are rare.")
     return info_embed("📊 Daily check-in: the bot is running", "\n".join(lines), BLUE)

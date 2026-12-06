@@ -147,7 +147,7 @@ change. Things you'll most likely want to change:
 
 ## How it decides something is worth an alert
 
-One rule: **the price must be at least 20% below the part's normal price**
+One rule: **the price must be at least 15% below the part's normal price**
 (`min_drop_percent` in `config.yaml`).
 
 "Normal" is the lowest of whatever the bot knows:
@@ -163,23 +163,23 @@ One rule: **the price must be at least 20% below the part's normal price**
 Using the lowest number keeps inflated "was $X" prices from causing false alarms.
 
 Broad groups (RAM, SSDs, motherboards, power supplies, monitors, coolers and
-handhelds) need **45%** instead, because a single group mixes cheap and premium
+handhelds) need **35%** instead, because a single group mixes cheap and premium
 models. A basic SSD would otherwise look like a "deal" next to a premium one.
 
 A listing also has to match one of your parts and cost at least that part's
 `min_price`, which filters out accessories. PC parts that aren't on your list
-need a stricter 50% (`general_min_drop_percent`).
+need a stricter 40% (`general_min_drop_percent`).
 
 If you want, you can give a part an `alert_below` price to also get alerts
 under that price. None are set by default. A post that calls itself a
-"price error" doesn't alert by itself; it still has to be 20% below normal.
+"price error" doesn't alert by itself; it still has to be 15% below normal.
 
 **Prebuilt PCs** are recognized by brand (CyberPowerPC, iBuyPower, Skytech,
 Origin PC, Alienware, HP Omen, Lenovo Legion and others) or phrases like
 "gaming desktop". They're grouped by their graphics card ("Prebuilt PC: RTX
 5080" and so on) and kept separate from loose components, so a $1,300 gaming
 desktop never counts as a $1,300 graphics card. Because whole PCs vary a lot,
-they need 35% below normal. Every prebuilt alert also shows what its graphics
+they need 30% below normal. Every prebuilt alert also shows what its graphics
 card alone is worth.
 
 **Part-out alerts** (`prebuilt_partout_ratio: 1.3`): a prebuilt also alerts when
@@ -197,7 +197,7 @@ data in November 2026): mice like the Logitech Superlight 2, Superstrike, Razer
 Viper and DeathAdder, plus ZOWIE, VAXEE, Pulsar, Lamzu; Wooting, Razer Huntsman
 and Logitech keyboards; ARTISAN, ZOWIE, QcK Heavy and Saturn Pro mousepads;
 HyperX, Logitech and Razer headsets; and ZOWIE, ASUS and Alienware esports
-monitors. Peripherals go on sale often, so they need **30%** below normal. They
+monitors. Peripherals go on sale often, so they need **25%** below normal. They
 use their own filter (`peripheral_exclude`) so grip tape, skates, keycaps and
 replacement ear pads don't count as the real thing.
 

@@ -71,9 +71,110 @@ settings:
     - tablet
     - renewed
     - refurbished
+    - refurb
     - open box
     - pre owned
+    - used-like-new
+    - used-very-good
+    - used-good
+    - used-acceptable
+    - amazon-resale
     - for parts
+    # Gaming laptops whose titles don't say "laptop" ("-" = words right next to each other)
+    - zephyrus
+    - rog-strix-g16
+    - rog-strix-g18
+    - strix-scar
+    - tuf-gaming-a14
+    - tuf-gaming-a15
+    - tuf-gaming-a16
+    - tuf-gaming-a18
+    - tuf-gaming-f15
+    - tuf-gaming-f16
+    - legion-pro-5
+    - legion-pro-7
+    - legion-5
+    - legion-7
+    - legion-5i
+    - legion-7i
+    - legion-slim
+    - loq-15
+    - loq-16
+    - loq-17
+    - omen-transcend
+    - omen-max
+    - omen-16
+    - omen-17
+    - victus
+    - nitro-v
+    - nitro-5
+    - nitro-16
+    - nitro-17
+    - predator-helios
+    - helios-neo
+    - msi-katana
+    - msi-cyborg
+    - msi-crosshair
+    - msi-raider
+    - msi-stealth
+    - msi-vector
+    - msi-sword
+    - msi-pulse
+    - msi-titan
+    - msi-thin
+    - thin-gf63
+    - aorus-15
+    - aorus-16
+    - aorus-17
+    - gaming-a16
+    - gaming-a18
+    - alienware-m16
+    - alienware-m18
+    - alienware-x16
+    - alienware-16
+    - alienware-18
+    - razer-blade
+    - dell-g15
+    - dell-g16
+    - zenbook
+    - vivobook
+    - galaxy-book
+    - macbook
+    - 2-in-1
+    - laptop-gpu
+    # Laptop-only CPUs and laptop screen sizes
+    - 275hx
+    - 255hx
+    - 14900hx
+    - 14700hx
+    - 14650hx
+    - 13980hx
+    - 13900hx
+    - 13700hx
+    - 13650hx
+    - 13450hx
+    - 9955hx
+    - 9955hx3d
+    - 9850hx
+    - 8945hs
+    - 8845hs
+    - 7945hx
+    - 7940hs
+    - 13620h
+    - 12450h
+    - ryzen-ai
+    - ryzen-7-260
+    - ryzen-7-250
+    - ryzen-5-240
+    - ryzen-5-220
+    - 15-6
+    - 17-3
+    - 16-fhd
+    - 16-qhd
+    - 16-wuxga
+    - 16-wqxga
+    - 18-qhd
+    - 18-wqxga
     - water block
     - waterblock
     - backplate
@@ -199,8 +300,13 @@ settings:
     - for-hyperx
     - renewed
     - refurbished
+    - refurb
     - open box
     - pre owned
+    - used-like-new
+    - used-very-good
+    - used-good
+    - used-acceptable
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  Your watchlist. For each part:
@@ -531,44 +637,44 @@ parts:
   # ── Memory (parts are checked top to bottom, so bigger kits go first) ──
   - name: DDR5 64GB kit
     match: ["ddr5 64gb"]
-    exclude: ["sodimm", "so dimm"]
+    exclude: ["sodimm", "so dimm", "motherboard", "lga1151", "lga1700", "lga1851"]
     min_price: 60
     min_drop_percent: 45   # broad group: models vary a lot in price
   - name: DDR5 32GB kit
     match: ["ddr5 32gb"]
-    exclude: ["sodimm", "so dimm"]
+    exclude: ["sodimm", "so dimm", "motherboard", "lga1151", "lga1700", "lga1851"]
     min_price: 40
     min_drop_percent: 45   # broad group: models vary a lot in price
   - name: DDR4 64GB kit
     match: ["ddr4 64gb"]
-    exclude: ["sodimm", "so dimm"]
+    exclude: ["sodimm", "so dimm", "motherboard", "lga1151", "lga1700", "lga1851"]
     min_price: 40
     min_drop_percent: 45   # broad group: models vary a lot in price
   - name: DDR4 32GB kit
     match: ["ddr4 32gb"]
-    exclude: ["sodimm", "so dimm"]
+    exclude: ["sodimm", "so dimm", "motherboard", "lga1151", "lga1700", "lga1851"]
     min_price: 30
     min_drop_percent: 45   # broad group: models vary a lot in price
 
   # ── Storage ──
   - name: 8TB NVMe SSD
     match: ["nvme 8tb"]
-    exclude: ["enclosure", "external", "portable"]
+    exclude: ["enclosure", "external", "portable", "motherboard"]
     min_price: 150
     min_drop_percent: 45   # broad group: models vary a lot in price
   - name: 4TB NVMe SSD
     match: ["nvme 4tb"]
-    exclude: ["enclosure", "external", "portable"]
+    exclude: ["enclosure", "external", "portable", "motherboard"]
     min_price: 90
     min_drop_percent: 45   # broad group: models vary a lot in price
   - name: 2TB NVMe SSD
     match: ["nvme 2tb"]
-    exclude: ["enclosure", "external", "portable"]
+    exclude: ["enclosure", "external", "portable", "motherboard"]
     min_price: 50
     min_drop_percent: 45   # broad group: models vary a lot in price
   - name: 1TB NVMe SSD
     match: ["nvme 1tb"]
-    exclude: ["enclosure", "external", "portable"]
+    exclude: ["enclosure", "external", "portable", "motherboard"]
     min_price: 30
     min_drop_percent: 45   # broad group: models vary a lot in price
 
@@ -1078,6 +1184,7 @@ dealnews:         # DealNews editors' picks from many stores. No key needed.
     # PC parts: graphics cards, CPUs, RAM, storage, motherboards, PSUs, coolers
     - name: Components
       url: https://www.dealnews.com/c93/Computers/Upgrades-Components/?rss=1
+      every_minutes: 30         # DealNews publishes about once a day
 
 ebay:             # New Buy-It-Now listings on eBay (EBAY_CLIENT_ID + EBAY_CLIENT_SECRET secrets)
   enabled: true

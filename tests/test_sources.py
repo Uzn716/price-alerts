@@ -217,7 +217,7 @@ def test_dealnews(root):
     session = FakeSession([("dealnews.com", lambda u, p: FakeResponse(200, content=next(feeds)))])
     first = DealNewsSource(c, state, session, NOW).fetch()
     assert first and all(l.learn_only for l in first)  # first run only learns
-    listings = DealNewsSource(c, state, session, NOW).fetch()
+    listings = DealNewsSource(c, state, session, NOW + timedelta(minutes=30)).fetch()  # refreshes every 30 min
     assert len(listings) == 1
     l = listings[0]
     assert (l.price, l.store, l.image_url) == (579.0, "Newegg", "https://img.dealnews.com/b.jpg")

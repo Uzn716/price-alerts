@@ -49,12 +49,21 @@ def test_full_run(tmp_path, root, monkeypatch):
     assert run(cfg, st, now=NOW + timedelta(minutes=10), session=s2) == 0
     assert s2.posts == []
 
-    # Best Buy breaks for 3 runs -> exactly one warning
-    for i in range(4):
-        s = make_session(bestbuy_status=403)
-        run(cfg, st, now=NOW + timedelta(minutes=20 + 10 * i), session=s)
-        warns = [e for p in s.posts for e in p["embeds"] if "isn't working" in e.get("title", "")]
-        assert len(warns) == (1 if i == 2 else 0)
+    def warnings_at(minutes, status=403):
+        s = make_session(bestbuy_status=status)
+        run(cfg, st, now=NOW + timedelta(minutes=minutes), session=s)
+        return [e for p in s.posts for e in p["embeds"] if "hasn't worked" in e.get("title", "")]
+
+    # Best Buy fails 13 checks in a row (5 min apart) -> one warning, on the 12th (~1 hour)
+    for i in range(13):
+        assert len(warnings_at(20 + 5 * i)) == (1 if i == 11 else 0)
+    # It recovers, then flaps again a few hours later -> no second warning the same day
+    warnings_at(100, status=200)
+    for i in range(13):
+        assert warnings_at(300 + 5 * i) == []
+    # The next day it's allowed to warn again
+    warnings_at(1600, status=200)
+    assert [len(warnings_at(1700 + 5 * i)) for i in range(12)][-1] == 1
 
     state = State.load(st)
     assert "keepa:B0AAAAAAA1" in state.alerts and "bestbuy:111" in state.alerts

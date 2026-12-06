@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import html
 import re
+import time
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
@@ -24,6 +25,7 @@ ERROR_RE = re.compile(
     r"\b(price\s*(?:error|mistake|glitch)|pricing\s*(?:error|mistake)|mis-?priced|glitch(?:ed)?)\b",
     re.IGNORECASE,
 )
+RETRY_PAUSE = 3
 _TAG_RE = re.compile(r"<[^>]+>")
 
 KNOWN_STORES = [
@@ -48,6 +50,23 @@ def extract_price(title: str) -> float | None:
         except ValueError:
             continue
     return None
+
+
+_ROUNDUP_RE = re.compile(r"\b(doorbusters?|roundup|round-up|various|assorted|multiple items)\b", re.IGNORECASE)
+
+
+def count_prices(title: str) -> int:
+    n = 0
+    for m in _PRICE_RE.finditer(title):
+        after = title[m.end() : m.end() + 12].lower()
+        if not re.match(r"\s*(off|gift|credit|back|promo|reward|instant)", after):
+            n += 1
+    return n
+
+
+def is_roundup(title: str) -> bool:
+    """A post listing several different deals ("Doorbusters: 9800X3D $300, 5600 $90...")."""
+    return bool(_ROUNDUP_RE.search(title)) or count_prices(title) >= 3
 
 
 def extract_store(title: str, default: str) -> str:
@@ -127,6 +146,9 @@ class FeedSource:
         feed_id = f"{self.name}:{label}"
         try:
             resp = self.session.get(url, timeout=TIMEOUT, headers={"Accept": "application/rss+xml, application/xml"})
+            if resp.status_code in (406, 429, 503):  # these sites sometimes refuse a request at random
+                time.sleep(RETRY_PAUSE)
+                resp = self.session.get(url, timeout=TIMEOUT, headers={"Accept": "*/*"})
         except requests.RequestException as exc:
             raise SourceError(f"unreachable ({exc.__class__.__name__})") from None
         if resp.status_code != 200:
@@ -147,7 +169,9 @@ class FeedSource:
                     item_id=item.item_id,
                     title=item.title,
                     url=item.url,
-                    price=item.price if item.price is not None else extract_price(item.title),
+                    # Roundups mix several products, so their price can't be trusted.
+                    price=None if is_roundup(item.title) else (
+                        item.price if item.price is not None else extract_price(item.title)),
                     image_url=item.image_url,
                     error_words=bool(ERROR_RE.search(item.title) or ERROR_RE.search(item.body[:600])),
                     alert_all_matches=bool(feed.get("alert_all_matches", False)),

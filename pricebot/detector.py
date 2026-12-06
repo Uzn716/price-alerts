@@ -1,6 +1,6 @@
 """Decides whether a listing is a big enough deal to alert on.
 
-One rule: the price must be at least `min_drop_percent` (20% in config.yaml) below
+One rule: the price must be at least `min_drop_percent` (15% in config.yaml) below
 the part's normal price. "Normal" is the lowest of whatever we know:
   * the store's own reference (Keepa 30/90-day average, Best Buy regular
     price, the typical eBay price right now)

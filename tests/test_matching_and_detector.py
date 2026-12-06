@@ -50,13 +50,13 @@ def _listing(title, price, ref=None, **kw):
 def test_detector_rules(root):
     cfg = load_config(root / "config.yaml")
     ps, st = cfg.parts, cfg.settings
-    assert st.min_drop_percent == 20
+    assert st.min_drop_percent == 15
 
     # Normal price: no alert
     assert evaluate(_listing("PNY GeForce RTX 5080 16GB", 999, 1049), ps, st) is None
-    # 15% off is a nice sale, but under the 20% bar: no alert
-    assert evaluate(_listing("PNY GeForce RTX 5080 16GB", 890, 1049), ps, st) is None
-    # 25% off clears the 20% bar: alert
+    # 12% off is a nice sale, but under the 15% bar: no alert
+    assert evaluate(_listing("PNY GeForce RTX 5080 16GB", 920, 1049), ps, st) is None
+    # 25% off clears the 15% bar: alert
     assert evaluate(_listing("PNY GeForce RTX 5080 16GB", 785, 1049), ps, st) is not None
     # 41% below the usual price: alert
     a = evaluate(_listing("PNY GeForce RTX 5080 16GB", 620, 1049), ps, st)
@@ -68,13 +68,13 @@ def test_detector_rules(root):
     # Starting price is used until the bot has learned one ($1,699 for an RTX 5080)
     a = evaluate(_listing("PNY GeForce RTX 5080 16GB", 1099, None), ps, st)
     assert a and a.reasons == ["35% below its typical price right now (starting estimate)"]
-    assert evaluate(_listing("PNY GeForce RTX 5080 16GB", 1399, None), ps, st) is None  # only 18% off
+    assert evaluate(_listing("PNY GeForce RTX 5080 16GB", 1499, None), ps, st) is None  # only 12% off
     # Once a learned price exists, it replaces the starting price
-    assert evaluate(_listing("PNY GeForce RTX 5080 16GB", 1150, None), ps, st, learned_typical=1400) is None
+    assert evaluate(_listing("PNY GeForce RTX 5080 16GB", 1220, None), ps, st, learned_typical=1400) is None
     a = evaluate(_listing("PNY GeForce RTX 5080 16GB", 899, None), ps, st, learned_typical=1400)
     assert a and "36% below its typical price over the last 30 days" in a.reasons[0]
-    # Broad groups (RAM, SSDs, monitors...) need 45%, since models vary a lot in price
-    assert evaluate(_listing("Corsair DDR5 32GB 6000MHz kit", 60, 100), ps, st) is None   # 40% off
+    # Broad groups (RAM, SSDs, monitors...) need 35%, since models vary a lot in price
+    assert evaluate(_listing("Corsair DDR5 32GB 6000MHz kit", 70, 100), ps, st) is None   # 30% off
     assert evaluate(_listing("Corsair DDR5 32GB 6000MHz kit", 50, 100), ps, st) is not None  # 50% off
     # ...but when it IS 30%+ off, the alert mentions the price-error claim too
     a = evaluate(_listing("Price mistake? RTX 5090 $1000", 1000, 2000, error_words=True), ps, st)
@@ -83,12 +83,12 @@ def test_detector_rules(root):
     a = evaluate(_listing("PNY GeForce RTX 5080 16GB", 600, 1200), ps, st, learned_typical=950)
     assert a and "37% below its typical price over the last 30 days" in a.reasons[0]
     assert a.listing.reference_price == 950
-    assert evaluate(_listing("PNY GeForce RTX 5080 16GB", 800, 1200), ps, st, learned_typical=950) is None
+    assert evaluate(_listing("PNY GeForce RTX 5080 16GB", 830, 1200), ps, st, learned_typical=950) is None
     # Accessory under the part's min_price is ignored
     assert evaluate(_listing("RTX 5080 GPU anti-sag holder", 19, 40), ps, st) is None
     # Laptop excluded even though cheap
     assert evaluate(_listing("Gaming Laptop RTX 5080 32GB", 500, 2500), ps, st) is None
-    # Untracked PC part needs the stricter general threshold (50%)
+    # Untracked PC part needs the stricter general threshold (40%)
     assert evaluate(_listing("ASRock A620M motherboard", 80, 130), ps, st) is None
     assert evaluate(_listing("ASRock A620M motherboard", 60, 130), ps, st) is not None
     # Unrelated product never alerts

@@ -22,7 +22,7 @@ def test_typical_price_window_and_min_days():
     assert s.typical_price("prices:x", NOW, min_days=3, days=30) == 500
 
 
-def test_full_run_learns_then_alerts_only_at_30_percent(tmp_path, root, monkeypatch):
+def test_full_run_learns_then_alerts_only_past_the_threshold(tmp_path, root, monkeypatch):
     shutil.copy(root / "config.yaml", tmp_path / "config.yaml")
     monkeypatch.setenv("DISCORD_WEBHOOK_URL", "https://discord.com/api/webhooks/x/y")
     for k in ("KEEPA_API_KEY", "BESTBUY_API_KEY", "EBAY_CLIENT_ID", "EBAY_CLIENT_SECRET"):
@@ -44,8 +44,8 @@ def test_full_run_learns_then_alerts_only_at_30_percent(tmp_path, root, monkeypa
         assert check(day, posts) == []
 
     # Typical price is now the median of the daily prices (about $355-359)
-    # Day 4: $299 is 17% under typical. A good sale, but not 30%: no alert.
-    posts.append({"id": "d4", "title": "AMD Ryzen 7 7800X3D $299 at Micro Center", "body": "price error?"})
+    # Day 4: $319 is 11% under typical. A good sale, but not 15%: no alert.
+    posts.append({"id": "d4", "title": "AMD Ryzen 7 7800X3D $319 at Micro Center", "body": "price error?"})
     assert check(4, posts) == []
 
     # Day 5: $239 is 33% under the typical $355 -> alert

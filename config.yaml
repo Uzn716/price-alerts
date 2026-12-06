@@ -9,11 +9,11 @@ settings:
   # normal price. "Normal" = the lowest of the store's own usual price and the
   # typical price the bot has learned for that part (see learn_* below).
   # Each part can override it with its own min_drop_percent.
-  min_drop_percent: 20
+  min_drop_percent: 15
 
   # Stricter bar for PC parts that AREN'T in your list but match
   # general_keywords (so you still hear about a random 60%-off motherboard).
-  general_min_drop_percent: 50
+  general_min_drop_percent: 40
 
   # Ignore anything cheaper than this (filters out cables, stickers, etc.).
   min_price: 25
@@ -318,7 +318,7 @@ settings:
 #                  Only used until the bot has learned its own normal price
 #                  for that part (usually from the next day on).
 #    alert_below:  OPTIONAL. Also alert whenever the price is under this,
-#                  even if it isn't 20% off. Not needed: none are set below.
+#                  even if it isn't 15% off. Not needed: none are set below.
 #    amazon:       optional Amazon links/ASINs to watch directly (needs Keepa).
 #    min_drop_percent / min_price: optional per-part overrides.
 # ─────────────────────────────────────────────────────────────────────────────
@@ -639,433 +639,433 @@ parts:
     match: ["ddr5 64gb"]
     exclude: ["sodimm", "so dimm", "motherboard", "lga1151", "lga1700", "lga1851"]
     min_price: 60
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
   - name: DDR5 32GB kit
     match: ["ddr5 32gb"]
     exclude: ["sodimm", "so dimm", "motherboard", "lga1151", "lga1700", "lga1851"]
     min_price: 40
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
   - name: DDR4 64GB kit
     match: ["ddr4 64gb"]
     exclude: ["sodimm", "so dimm", "motherboard", "lga1151", "lga1700", "lga1851"]
     min_price: 40
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
   - name: DDR4 32GB kit
     match: ["ddr4 32gb"]
     exclude: ["sodimm", "so dimm", "motherboard", "lga1151", "lga1700", "lga1851"]
     min_price: 30
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
 
   # ── Storage ──
   - name: 8TB NVMe SSD
     match: ["nvme 8tb"]
     exclude: ["enclosure", "external", "portable", "motherboard"]
     min_price: 150
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
   - name: 4TB NVMe SSD
     match: ["nvme 4tb"]
     exclude: ["enclosure", "external", "portable", "motherboard"]
     min_price: 90
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
   - name: 2TB NVMe SSD
     match: ["nvme 2tb"]
     exclude: ["enclosure", "external", "portable", "motherboard"]
     min_price: 50
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
   - name: 1TB NVMe SSD
     match: ["nvme 1tb"]
     exclude: ["enclosure", "external", "portable", "motherboard"]
     min_price: 30
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
 
   # ── Motherboards ──
   - name: AM5 motherboard (X870 / B850 / X670 / B650)
     match: ["x870 motherboard", "b850 motherboard", "x670 motherboard", "b650 motherboard"]
     min_price: 60
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
   - name: AM4 motherboard (X570 / B550)
     match: ["x570 motherboard", "b550 motherboard"]
     min_price: 50
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
   - name: Intel motherboard (Z890 / Z790 / B760)
     match: ["z890 motherboard", "z790 motherboard", "b760 motherboard"]
     min_price: 60
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
 
   # ── Power supplies ──
   - name: 1000W+ power supply
     match: ["1000w power supply", "1000 watt power supply", "1200w power supply", "1200 watt power supply"]
     min_price: 60
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
   - name: 850W power supply
     match: ["850w power supply", "850 watt power supply"]
     min_price: 45
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
 
   # ── Pro esports mice (CS2 / VALORANT) ──
   # Pro gear from CS2/VALORANT usage data (Nov 2026). Peripherals go on sale
-  # a lot, so these need 30% below their learned normal price.
+  # a lot, so these need 25% below their learned normal price.
   - name: "Logitech G Pro X Superlight 2"
     match: ["superlight-2"]
     exclude: ["superlight-2c", "dex", "superstrike"]
     peripheral: true
     min_price: 60
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Logitech G Pro X Superlight 2 DEX"
     match: ["superlight-2-dex"]
     peripheral: true
     min_price: 60
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Logitech G Pro X Superlight 2c"
     match: ["superlight-2c"]
     peripheral: true
     min_price: 60
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Logitech G Pro X Superlight (gen 1)"
     match: ["pro-x-superlight"]
     exclude: ["superlight-2", "superstrike"]
     peripheral: true
     min_price: 50
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Logitech G Pro X2 Superstrike"
     match: ["pro-x2-superstrike", "pro-x-2-superstrike"]
     peripheral: true
     min_price: 80
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Logitech G Pro X3 Superstrike"
     match: ["pro-x3-superstrike", "pro-x-3-superstrike"]
     peripheral: true
     min_price: 90
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Razer Viper V4 Pro"
     match: ["viper-v4-pro"]
     peripheral: true
     min_price: 70
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Razer Viper V3 Pro"
     match: ["viper-v3-pro"]
     peripheral: true
     min_price: 70
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Razer DeathAdder V4 Pro"
     match: ["deathadder-v4-pro"]
     peripheral: true
     min_price: 70
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Razer DeathAdder V3 Pro"
     match: ["deathadder-v3-pro"]
     peripheral: true
     min_price: 60
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "ZOWIE EC mouse"
     match: ["zowie ec1", "zowie ec2", "zowie ec3"]
     peripheral: true
     min_price: 40
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "ZOWIE S mouse"
     match: ["zowie s1", "zowie s2"]
     peripheral: true
     min_price: 40
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "ZOWIE FK mouse"
     match: ["zowie fk1", "zowie fk2"]
     peripheral: true
     min_price: 40
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "ZOWIE U2"
     match: ["zowie u2"]
     peripheral: true
     min_price: 50
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "VAXEE mouse"
     match: ["vaxee xe", "vaxee outset", "vaxee np", "vaxee zygen"]
     peripheral: true
     min_price: 50
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Pulsar mouse"
     match: ["pulsar x2", "pulsar xlite", "pulsar zywoo", "pulsar tenz"]
     peripheral: true
     min_price: 50
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Lamzu mouse"
     match: ["lamzu maya", "lamzu thorn", "lamzu atlantis", "lamzu inca"]
     peripheral: true
     min_price: 50
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Finalmouse"
     match: ["finalmouse"]
     peripheral: true
     min_price: 60
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "WLMOUSE"
     match: ["wlmouse"]
     peripheral: true
     min_price: 50
-    min_drop_percent: 30
+    min_drop_percent: 25
 
   # ── Pro esports keyboards ──
   - name: "Wooting 60HE"
     match: ["wooting 60he"]
     peripheral: true
     min_price: 100
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Wooting 80HE"
     match: ["wooting 80he"]
     peripheral: true
     min_price: 120
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Razer Huntsman V3 Pro"
     match: ["huntsman-v3-pro"]
     peripheral: true
     min_price: 90
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Logitech G Pro X TKL Rapid"
     match: ["pro-x-tkl-rapid"]
     peripheral: true
     min_price: 90
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "SteelSeries Apex Pro"
     match: ["steelseries apex-pro"]
     peripheral: true
     min_price: 90
-    min_drop_percent: 30
+    min_drop_percent: 25
 
   # ── Pro esports mousepads ──
   - name: "ARTISAN mousepad"
     match: ["artisan zero", "artisan hien", "artisan raiden", "artisan hayate", "artisan ninja-fx"]
     peripheral: true
     min_price: 25
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "ZOWIE G-SR / G-TR mousepad"
     match: ["zowie g-sr", "zowie g-tr"]
     peripheral: true
     min_price: 20
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "SteelSeries QcK Heavy"
     match: ["qck heavy"]
     peripheral: true
     min_price: 15
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Razer Gigantus V2"
     match: ["gigantus-v2"]
     peripheral: true
     min_price: 15
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Saturn Pro mousepad"
     match: ["saturn-pro"]
     peripheral: true
     min_price: 25
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Logitech G640"
     match: ["logitech g640"]
     peripheral: true
     min_price: 15
-    min_drop_percent: 30
+    min_drop_percent: 25
 
   # ── Pro esports headsets ──
   - name: "HyperX Cloud II"
     match: ["hyperx cloud-ii"]
     peripheral: true
     min_price: 40
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "HyperX Cloud III"
     match: ["hyperx cloud-iii"]
     peripheral: true
     min_price: 50
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Logitech G Pro X 2 Lightspeed"
     match: ["pro-x-2-lightspeed"]
     peripheral: true
     min_price: 100
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Razer BlackShark V3 Pro"
     match: ["blackshark-v3-pro"]
     peripheral: true
     min_price: 100
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Razer BlackShark V2 Pro"
     match: ["blackshark-v2-pro"]
     peripheral: true
     min_price: 80
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Razer BlackShark V2"
     match: ["blackshark-v2"]
     exclude: ["pro"]
     peripheral: true
     min_price: 40
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "SteelSeries Arctis Nova Pro"
     match: ["arctis-nova-pro"]
     peripheral: true
     min_price: 120
-    min_drop_percent: 30
+    min_drop_percent: 25
 
   # ── Pro esports monitors ──
   - name: "ZOWIE XL2586X+ (600Hz)"
     match: ["xl2586x"]
     peripheral: true
     min_price: 400
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "ZOWIE XL2566X+ (400Hz)"
     match: ["xl2566x"]
     peripheral: true
     min_price: 300
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "ZOWIE XL2566K (360Hz)"
     match: ["xl2566k"]
     peripheral: true
     min_price: 200
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "ZOWIE XL2546K (240Hz)"
     match: ["xl2546k"]
     peripheral: true
     min_price: 150
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "ZOWIE XL2546X"
     match: ["xl2546x"]
     peripheral: true
     min_price: 150
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "ASUS ROG Swift Pro PG248QP (540Hz)"
     match: ["pg248qp"]
     peripheral: true
     min_price: 300
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "ASUS ROG Swift PG27AQN (360Hz)"
     match: ["pg27aqn"]
     peripheral: true
     min_price: 300
-    min_drop_percent: 30
+    min_drop_percent: 25
   - name: "Alienware AW2524H (500Hz)"
     match: ["aw2524h"]
     peripheral: true
     min_price: 200
-    min_drop_percent: 30
+    min_drop_percent: 25
 
   # ── Monitors ──
   - name: OLED gaming monitor
     match: ["oled gaming monitor", "qd oled monitor", "oled monitor"]
     min_price: 200
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
   - name: 4K gaming monitor
     match: ["4k gaming monitor"]
     exclude: ["oled"]
     min_price: 150
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
   - name: 1440p gaming monitor
     match: ["1440p gaming monitor", "qhd gaming monitor"]
     exclude: ["oled"]
     min_price: 100
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
 
   # ── Cooling and cases ──
   - name: 360mm AIO cooler
     match: ["360mm aio", "360mm liquid cpu cooler", "360 aio"]
     min_price: 50
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
 
   # ── Handheld gaming PCs ──
   - name: ROG Ally
     match: ["rog ally"]
     min_price: 250
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
   - name: Legion Go
     match: ["legion go"]
     min_price: 250
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
   - name: MSI Claw
     match: ["msi claw"]
     min_price: 250
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
   - name: Steam Deck
     match: ["steam deck"]
     min_price: 250
-    min_drop_percent: 45   # broad group: models vary a lot in price
+    min_drop_percent: 35   # broad group: models vary a lot in price
 
   # ── Prebuilt gaming PCs (grouped by graphics card) ──
-  # Whole PCs vary a lot by CPU/RAM/storage, so these need 35% below their
+  # Whole PCs vary a lot by CPU/RAM/storage, so these need 30% below their
   # learned normal price. Each alert also shows what the GPU alone is worth.
   - name: "Prebuilt PC: RTX 5090"
     match: ["rtx 5090"]
     prebuilt: true
     gpu: RTX 5090
     min_price: 2000
-    min_drop_percent: 35
+    min_drop_percent: 30
   - name: "Prebuilt PC: RTX 5080"
     match: ["rtx 5080"]
     prebuilt: true
     gpu: RTX 5080
     min_price: 1200
-    min_drop_percent: 35
+    min_drop_percent: 30
   - name: "Prebuilt PC: RTX 5070 Ti"
     match: ["rtx 5070 ti"]
     prebuilt: true
     gpu: RTX 5070 Ti
     min_price: 1000
-    min_drop_percent: 35
+    min_drop_percent: 30
   - name: "Prebuilt PC: RTX 5070"
     match: ["rtx 5070"]
     exclude: ["ti"]
     prebuilt: true
     gpu: RTX 5070
     min_price: 800
-    min_drop_percent: 35
+    min_drop_percent: 30
   - name: "Prebuilt PC: RTX 5060 Ti"
     match: ["rtx 5060 ti"]
     prebuilt: true
     gpu: RTX 5060 Ti
     min_price: 650
-    min_drop_percent: 35
+    min_drop_percent: 30
   - name: "Prebuilt PC: RTX 5060"
     match: ["rtx 5060"]
     exclude: ["ti"]
     prebuilt: true
     gpu: RTX 5060
     min_price: 550
-    min_drop_percent: 35
+    min_drop_percent: 30
   - name: "Prebuilt PC: RX 9070 XT"
     match: ["rx 9070 xt", "radeon 9070 xt"]
     prebuilt: true
     gpu: RX 9070 XT
     min_price: 900
-    min_drop_percent: 35
+    min_drop_percent: 30
   - name: "Prebuilt PC: RX 9070"
     match: ["rx 9070", "radeon 9070"]
     exclude: ["xt"]
     prebuilt: true
     gpu: RX 9070
     min_price: 800
-    min_drop_percent: 35
+    min_drop_percent: 30
   - name: "Prebuilt PC: RX 9060 XT"
     match: ["rx 9060 xt", "radeon 9060 xt"]
     prebuilt: true
     gpu: RX 9060 XT
     min_price: 600
-    min_drop_percent: 35
+    min_drop_percent: 30
   - name: "Prebuilt PC: RTX 4090"
     match: ["rtx 4090"]
     prebuilt: true
     gpu: RTX 4090
     min_price: 1800
-    min_drop_percent: 35
+    min_drop_percent: 30
   - name: "Prebuilt PC: RTX 4080 / 4080 Super"
     match: ["rtx 4080"]
     prebuilt: true
     gpu: RTX 4080
     min_price: 1200
-    min_drop_percent: 35
+    min_drop_percent: 30
   - name: "Prebuilt PC: RTX 4070 family"
     match: ["rtx 4070"]
     prebuilt: true
     gpu: RTX 4070
     min_price: 800
-    min_drop_percent: 35
+    min_drop_percent: 30
   - name: "Prebuilt PC: RTX 4060 / 4060 Ti"
     match: ["rtx 4060"]
     prebuilt: true
     gpu: RTX 4060
     min_price: 550
-    min_drop_percent: 35
+    min_drop_percent: 30
 
   # Example of watching specific Amazon listings directly (needs Keepa).
   # Paste the product link from your browser:
@@ -1087,7 +1087,7 @@ keepa:            # Amazon, via a paid Keepa API key (KEEPA_API_KEY secret)
   deal_searches:
     - name: Electronics, big drops in the last 24h
       category: 172282       # Amazon "Electronics" (covers all PC parts)
-      min_drop_percent: 30
+      min_drop_percent: 15
       min_price: 40
       max_price: 4000
       date_range: day
@@ -1176,7 +1176,7 @@ slickdeals:       # Everyone else (Newegg, Micro Center, B&H, Walmart...). No ke
       url: https://slickdeals.net/newsearch.php?q=zowie&searcharea=deals&searchin=first&rss=1
       every_minutes: 15
     # Add  alert_all_matches: true  under a feed to hear about EVERY new post
-    # matching one of your parts, not just 20%+ deals.
+    # matching one of your parts, not just 15%+ deals.
 
 dealnews:         # DealNews editors' picks from many stores. No key needed.
   enabled: true

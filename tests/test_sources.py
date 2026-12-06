@@ -69,7 +69,7 @@ def test_keepa_deals_and_watch(root):
     # selection sent correctly
     deal_call = [p for u, p in session.calls if "/deal" in u][0]
     sel = json.loads(deal_call["selection"])
-    assert sel["includeCategories"] == [172282] and sel["priceTypes"] == [0] and sel["deltaPercentRange"] == [30, 100]
+    assert sel["includeCategories"] == [172282] and sel["priceTypes"] == [0] and sel["deltaPercentRange"] == [15, 100]
     assert state.keepa["last_deals_at"]
 
 

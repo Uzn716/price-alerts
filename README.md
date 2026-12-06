@@ -201,6 +201,13 @@ monitors. Peripherals go on sale often, so they need **30%** below normal. They
 use their own filter (`peripheral_exclude`) so grip tape, skates, keycaps and
 replacement ear pads don't count as the real thing.
 
+**Filtered out everywhere** (main `exclude` list): laptops, including gaming
+laptops whose titles never say "laptop" (Zephyrus, Legion 5, Victus, Predator
+Helios, laptop-only "HX" CPUs, 16" FHD screens and so on); refurbished, "Cert.
+Refurb", renewed, open-box and used ("Used - Like New") listings; and roundup
+posts that list several deals in one title. Prices more than 1.5× a part's
+normal price are never learned, so a stray laptop or bundle can't skew it.
+
 Each listing alerts once. It alerts again only if the price drops another 5%,
 or after `realert_after_hours`.
 
@@ -210,8 +217,10 @@ or after `realert_after_hours`.
   The **Run** step lists each store, how many listings it checked, and any alerts.
 * **"skipped (not enabled or no API key)":** that store's secret is missing or
   misspelled. Secret names must match exactly.
-* **A store keeps failing:** after 3 failures in a row, you get one warning in
-  Discord, and the other stores keep working. A common cause is a site
+* **A store keeps failing:** after about an hour of failed checks in a row, you
+  get one warning in Discord (at most one per store per day), and the other
+  stores keep working. Deal sites sometimes refuse a single request at random,
+  so the bot retries once before counting it as a failure. A common cause is a site
   blocking GitHub's servers. Slickdeals could do that.
 * **Runs start late or skip a slot:** that's normal for GitHub's free scheduler,
   especially near the top of the hour.
